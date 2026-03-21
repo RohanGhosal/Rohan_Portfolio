@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-blue: #00f3ff;
+  --color-neon-purple: #bc13fe;
+  --color-playful-pink: #ff007f;
+  --color-playful-orange: #ff7f00;
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  --animate-gradient: gradient 3s ease-in-out infinite;
+  --animate-floating: floating 3s ease-in-out infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-slate-50 antialiased selection:bg-neon-purple/30 selection:text-white;
+    font-family: var(--font-sans);
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-zinc-900/40 backdrop-blur-xl border border-white/20 shadow-xl;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl rounded-3xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-blue via-neon-purple to-playful-pink animate-gradient;
+    background-size: 200% auto;
+  }
+
+  .playful-button {
+    @apply relative overflow-hidden rounded-full font-bold transition-all duration-300 transform hover:scale-105 active:scale-95;
+  }
+
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
