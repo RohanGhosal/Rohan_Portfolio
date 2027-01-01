@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section className="hero shell" id="home">
       <div className="hero-copy">
-        <div className="status"><span aria-hidden="true" /> Open to paid internships &amp; graduate roles</div>
+        <div className="status"><span aria-hidden="true" /> Open to graduate backend roles</div>
         <p className="eyebrow hero-kicker">ROHAN GHOSAL <span>/</span> INDORE, INDIA</p>
         <h1>Software developer.<br /><em>Backend first.</em></h1>
         <p className="hero-description">Final-year Computer Science student building web applications with Java, Spring Boot, REST APIs and relational databases. I like making the pieces work together, from a clean API to a usable interface.</p>
