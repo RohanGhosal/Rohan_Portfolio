@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const CustomCursor = () => {
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -54,7 +54,7 @@ const CustomCursor = () => {
     };
 
     return (
-        <motion.div
+        <Motion.div
             className="fixed top-0 left-0 bg-transparent rounded-full pointer-events-none z-[100] hidden md:block"
             variants={variants}
             animate={isHovering ? "hover" : "default"}
