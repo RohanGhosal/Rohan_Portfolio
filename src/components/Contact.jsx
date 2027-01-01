@@ -1,36 +1,20 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
 
-const Contact = () => {
-    return (
-        <section id="contact" className="py-32 relative">
-            <div className="container mx-auto px-6 text-center max-w-2xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <span className="text-neon-blue font-mono font-medium tracking-wider uppercase text-sm block mb-4">
-                        03. What's Next?
-                    </span>
-
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6">Get In Touch</h2>
-
-                    <p className="text-slate-400 text-lg mb-10 leading-relaxed">
-                        Although I'm not currently looking for any new opportunities, my inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!
-                    </p>
-
-                    <a
-                        href="mailto:rohanghosal03@gmail.com"
-                        className="inline-block glass px-8 py-4 rounded-full font-medium text-white hover:bg-neon-purple/10 hover:border-neon-purple/50 transition-all"
-                    >
-                        Say Hello
-                    </a>
-                </motion.div>
-            </div>
-        </section>
-    );
-};
-
-export default Contact;
+export default function Contact() {
+  return (
+    <section className="shell section" id="contact">
+      <div className="contact-panel">
+        <div>
+          <p className="eyebrow">03 / CONTACT</p>
+          <h2>Let's connect<span>.</span></h2>
+          <p>I'm open to paid software engineering internships and entry-level graduate roles after June 2027, especially Java backend and full-stack development.</p>
+        </div>
+        <div className="contact-links">
+          <a href="mailto:rohanghosal03@gmail.com"><Mail size={20} aria-hidden="true" /><span>Send an email<small>rohanghosal03@gmail.com</small></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a href="https://www.linkedin.com/in/rohanghosal/" target="_blank" rel="noreferrer"><Linkedin size={20} aria-hidden="true" /><span>LinkedIn<small>Professional profile</small></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a href="https://github.com/RohanGhosal" target="_blank" rel="noreferrer"><Github size={20} aria-hidden="true" /><span>GitHub<small>RohanGhosal</small></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+  )
+}

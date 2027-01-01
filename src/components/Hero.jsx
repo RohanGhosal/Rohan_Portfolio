@@ -1,75 +1,39 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import Scene from './Scene';
+import { createElement } from 'react'
+import { ArrowDown, ArrowUpRight, Database, Code2, Server, GitBranch } from 'lucide-react'
 
-const Hero = () => {
-    return (
-        <section id="home" className="min-h-screen flex items-center pt-20 overflow-hidden relative">
-            <Scene />
+const stack = [
+  { Icon: Code2, name: 'Frontend', detail: 'React · Next.js' },
+  { Icon: Server, name: 'Backend', detail: 'Java · Spring Boot · REST' },
+  { Icon: Database, name: 'Data', detail: 'PostgreSQL · MongoDB' },
+]
 
-            <div className="container mx-auto px-6 relative z-10">
-                <div className="max-w-3xl">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <span className="text-neon-blue font-mono font-medium tracking-wider uppercase text-sm">
-                            Hi, my name is
-                        </span>
-                    </motion.div>
-
-                    <motion.h1
-                        className="text-5xl md:text-7xl font-bold mt-4 mb-6 tracking-tight drop-shadow-lg"
-                        initial={{ opacity: 0, y: 50, scale: 0.9 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ type: "spring", stiffness: 100, damping: 10, delay: 0.1 }}
-                    >
-                        Rohan Ghosal.
-                        <br />
-                        <span className="text-gradient leading-tight">B.Tech CSE | Web Dev | AI/ML | Analyst.</span>
-                    </motion.h1>
-
-                    <motion.p
-                        className="text-slate-400 text-lg md:text-xl max-w-xl mb-10 leading-relaxed"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                    >
-                        I'm a B.Tech CSE student at IPS Academy, Indore specializing in Cybersecurity and AI/ML. I'm an aspiring web developer passionate about building projects, learning new tools, and collaborating with like-minded people.
-                    </motion.p>
-
-                    <motion.div
-                        className="flex flex-wrap gap-4"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ type: "spring", stiffness: 100, delay: 0.3 }}
-                    >
-                        <a
-                            href="#projects"
-                            className="playful-button bg-gradient-to-r from-neon-blue to-neon-purple px-8 py-4 text-white flex items-center gap-2 group shadow-neon-blue/20 shadow-lg"
-                        >
-                            Check out my work
-                            <motion.div
-                                animate={{ x: [0, 5, 0] }}
-                                transition={{ repeat: Infinity, duration: 1.5 }}
-                            >
-                                <ArrowRight size={18} />
-                            </motion.div>
-                        </a>
-
-                        <a
-                            href="#contact"
-                            className="playful-button glass px-8 py-4 text-white hover:bg-white/10 flex items-center gap-2"
-                        >
-                            Contact Me
-                        </a>
-                    </motion.div>
-                </div>
+export default function Hero() {
+  return (
+    <section className="hero shell" id="home">
+      <div className="hero-copy">
+        <div className="status"><span aria-hidden="true" /> Open to paid internships &amp; graduate roles</div>
+        <p className="eyebrow hero-kicker">ROHAN GHOSAL <span>/</span> INDORE, INDIA</p>
+        <h1>Software developer.<br /><em>Backend first.</em></h1>
+        <p className="hero-description">Final-year Computer Science student building web applications with Java, Spring Boot, REST APIs and relational databases. I like making the pieces work together, from a clean API to a usable interface.</p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#projects">Explore my work <ArrowDown size={18} aria-hidden="true" /></a>
+          <a className="button button-secondary" href="#contact">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </div>
+        <p className="hero-note">B.Tech CSE · IPS Academy, Indore · Class of 2027</p>
+      </div>
+      <aside className="stack-panel" aria-label="My development focus">
+        <div className="panel-heading"><span>MY DEVELOPMENT FOCUS</span><GitBranch size={18} aria-hidden="true" /></div>
+        <div className="stack-list">
+          {stack.map(({ Icon, name, detail }, i) => (
+            <div className="stack-row" key={name}>
+              <div className="stack-icon">{createElement(Icon, { size: 24, strokeWidth: 1.65, "aria-hidden": true })}</div>
+              <div><span className="stack-name">{name}</span><span className="stack-detail">{detail}</span></div>
+              <span className="stack-index">0{i + 1}</span>
             </div>
-        </section>
-    );
-};
-
-export default Hero;
+          ))}
+        </div>
+        <div className="panel-foot"><span className="terminal-dollar" aria-hidden="true">&gt;_</span><span>Build. Test. Deploy. Learn.</span></div>
+      </aside>
+    </section>
+  )
+}
