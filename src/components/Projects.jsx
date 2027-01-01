@@ -48,8 +48,6 @@ const projects = [
     highlights: ['Patient and therapy scheduling workflows', 'Billing, inventory and reporting dashboards'],
     tech: ['HTML', 'CSS', 'JavaScript', 'Workflow UI'],
     github: 'https://github.com/RohanGhosal/AyurSutra',
-    demo: 'https://ayur-sutra-lac.vercel.app/',
-    demoLabel: 'Live prototype',
     note: 'Public prototype uses a frontend workflow interface.',
     Icon: HeartPulse,
     className: 'ayursutra',
